@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML - Resumen y Ejemplo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .caracteristicas, .usos {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .caracteristicas p, .usos p {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        .codigo {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .codigo .tag {
+            color: #f92672;
+        }
+
+        .codigo .attr {
+            color: #a6e22e;
+        }
+
+        .codigo .value {
+            color: #e6db74;
+        }
+
+        .libro {
+            border: 2px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .libro:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .libro h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .libro p {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .disponible {
+            background: #28a745;
+        }
+
+        .no-disponible {
+            background: #dc3545;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .elementos-list {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .elementos-list ul {
+            margin-left: 20px;
+        }
+
+        .elementos-list li {
+            margin: 10px 0;
+            color: #856404;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 XML - eXtensible Markup Language</h1>
+            <p>Resumen, Uso y Ejemplo Práctico</p>
+        </header>
+
+        <div class="content">
+            <!-- RESUMEN -->
+            <section id="resumen">
+                <h2>¿Qué es XML?</h2>
+                <p>
+                    <strong>XML (eXtensible Markup Language)</strong> es un lenguaje de marcado diseñado para almacenar 
+                    y transportar datos de forma estructurada y legible tanto para humanos como para máquinas.
+                </p>
+
+                <div class="caracteristicas">
+                    <h3>📋 Características Principales</h3>
+                    <p>
+                        XML permite definir etiquetas personalizadas para organizar información jerárquicamente. 
+                        Es independiente de plataforma y ampliamente utilizado para el intercambio de datos entre 
+                        sistemas diferentes.
+                    </p>
+                </div>
+
+                <div class="usos">
+                    <h3>🎯 Usos Comunes</h3>
+                    <p><strong>Intercambio de datos:</strong> Facilita la comunicación entre aplicaciones y servicios web diferentes.</p>
+                    <p><strong>Configuración:</strong> Muchas aplicaciones utilizan archivos XML para almacenar configuraciones y preferencias.</p>
+                    <p><strong>Almacenamiento de datos:</strong> Sirve como formato para guardar información estructurada de manera portable.</p>
+                    <p><strong>Servicios web:</strong> Es fundamental en tecnologías como SOAP para la transmisión de mensajes.</p>
+                    <p><strong>Documentación:</strong> Se usa en formatos como DocBook para crear documentación técnica.</p>
+                </div>
+            </section>
+
+            <!-- EJEMPLO DE CÓDIGO -->
+            <section id="ejemplo-codigo">
+                <h2>💻 Ejemplo de XML - Biblioteca</h2>
+                <p>A continuación se muestra un ejemplo de cómo estructurar datos de una biblioteca en formato XML:</p>
+
+                <div class="codigo">
+<span class="tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="tag">&lt;biblioteca&gt;</span>
+    <span class="tag">&lt;libro <span class="attr">id</span>=<span class="value">"001"</span>&gt;</span>
+        <span class="tag">&lt;titulo&gt;</span>Cien Años de Soledad<span class="tag">&lt;/titulo&gt;</span>
+        <span class="tag">&lt;autor&gt;</span>
+            <span class="tag">&lt;nombre&gt;</span>Gabriel<span class="tag">&lt;/nombre&gt;</span>
+            <span class="tag">&lt;apellido&gt;</span>García Márquez<span class="tag">&lt;/apellido&gt;</span>
+        <span class="tag">&lt;/autor&gt;</span>
+        <span class="tag">&lt;año&gt;</span>1967<span class="tag">&lt;/año&gt;</span>
+        <span class="tag">&lt;genero&gt;</span>Ficción<span class="tag">&lt;/genero&gt;</span>
+        <span class="tag">&lt;precio <span class="attr">moneda</span>=<span class="value">"USD"</span>&gt;</span>15.99<span class="tag">&lt;/precio&gt;</span>
+        <span class="tag">&lt;disponible&gt;</span>true<span class="tag">&lt;/disponible&gt;</span>
+    <span class="tag">&lt;/libro&gt;</span>
+    
+    <span class="tag">&lt;libro <span class="attr">id</span>=<span class="value">"002"</span>&gt;</span>
+        <span class="tag">&lt;titulo&gt;</span>Don Quijote de la Mancha<span class="tag">&lt;/titulo&gt;</span>
+        <span class="tag">&lt;autor&gt;</span>
+            <span class="tag">&lt;nombre&gt;</span>Miguel<span class="tag">&lt;/nombre&gt;</span>
+            <span class="tag">&lt;apellido&gt;</span>de Cervantes<span class="tag">&lt;/apellido&gt;</span>
+        <span class="tag">&lt;/autor&gt;</span>
+        <span class="tag">&lt;año&gt;</span>1605<span class="tag">&lt;/año&gt;</span>
+        <span class="tag">&lt;genero&gt;</span>Novela<span class="tag">&lt;/genero&gt;</span>
+        <span class="tag">&lt;precio <span class="attr">moneda</span>=<span class="value">"USD"</span>&gt;</span>12.50<span class="tag">&lt;/precio&gt;</span>
+        <span class="tag">&lt;disponible&gt;</span>false<span class="tag">&lt;/disponible&gt;</span>
+    <span class="tag">&lt;/libro&gt;</span>
+<span class="tag">&lt;/biblioteca&gt;</span>
+                </div>
+
+                <div class="elementos-list">
+                    <h3>🔍 Elementos del Ejemplo:</h3>
+                    <ul>
+                        <li><strong>Declaración XML:</strong> La primera línea especifica la versión y codificación del documento.</li>
+                        <li><strong>Elemento raíz:</strong> <code>&lt;biblioteca&gt;</code> contiene todos los demás elementos.</li>
+                        <li><strong>Elementos anidados:</strong> Los datos se organizan jerárquicamente con elementos dentro de otros.</li>
+                        <li><strong>Atributos:</strong> Como <code>id="001"</code> y <code>moneda="USD"</code> que proporcionan información adicional.</li>
+                        <li><strong>Datos:</strong> El contenido entre las etiquetas de apertura y cierre representa la información almacenada.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- EJEMPLO FUNCIONAL -->
+            <section id="ejemplo-funcional">
+                <h2>🚀 Ejemplo Funcional - Datos Cargados Dinámicamente</h2>
+                <p>A continuación, se muestra cómo JavaScript puede leer y procesar el XML para mostrar los datos en la página web:</p>
+                
+                <div id="contenido" class="loading">
+                    📚 Cargando libros desde XML...
+                </div>
+            </section>
+
+            <!-- CONCLUSIÓN -->
+            <section id="conclusion">
+                <h2>✅ Conclusión</h2>
+                <p>
+                    XML sigue siendo relevante hoy en día por su <strong>flexibilidad</strong>, <strong>legibilidad</strong> 
+                    y capacidad para representar estructuras de datos complejas de manera estándar. Es una herramienta 
+                    fundamental para el intercambio de información entre diferentes sistemas y plataformas.
+                </p>
+            </section>
+        </div>
+
+        <footer>
+            <p>© 2025 - Ejemplo educativo de XML | Desarrollo por Eglis</p>
+        </footer>
+    </div>
+
+    <script>
+        // XML como texto (simulando carga de archivo)
+        const xmlText = `<?xml version="1.0" encoding="UTF-8"?>
+        <biblioteca>
+            <libro id="001">
+                <titulo>Cien Años de Soledad</titulo>
+                <autor>
+                    <nombre>Gabriel</nombre>
+                    <apellido>García Márquez</apellido>
+                </autor>
+                <año>1967</año>
+                <genero>Ficción</genero>
+                <precio moneda="USD">15.99</precio>
+                <disponible>true</disponible>
+            </libro>
+            <libro id="002">
+                <titulo>Don Quijote de la Mancha</titulo>
+                <autor>
+                    <nombre>Miguel</nombre>
+                    <apellido>de Cervantes</apellido>
+                </autor>
+                <año>1605</año>
+                <genero>Novela</genero>
+                <precio moneda="USD">12.50</precio>
+                <disponible>false</disponible>
+            </libro>
+            <libro id="003">
+                <titulo>El Principito</titulo>
+                <autor>
+                    <nombre>Antoine</nombre>
+                    <apellido>de Saint-Exupéry</apellido>
+                </autor>
+                <año>1943</año>
+                <genero>Fábula</genero>
+                <precio moneda="USD">9.99</precio>
+                <disponible>true</disponible>
+            </libro>
+        </biblioteca>`;
+
+        // Simular un pequeño delay para mostrar el efecto de carga
+        setTimeout(() => {
+            // Parsear XML
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+
+            // Extraer datos
+            const libros = xmlDoc.getElementsByTagName("libro");
+            let html = "";
+
+            for (let libro of libros) {
+                const id = libro.getAttribute("id");
+                const titulo = libro.getElementsByTagName("titulo")[0].textContent;
+                const nombre = libro.getElementsByTagName("nombre")[0].textContent;
+                const apellido = libro.getElementsByTagName("apellido")[0].textContent;
+                const año = libro.getElementsByTagName("año")[0].textContent;
+                const genero = libro.getElementsByTagName("genero")[0].textContent;
+                const precio = libro.getElementsByTagName("precio")[0].textContent;
+                const moneda = libro.getElementsByTagName("precio")[0].getAttribute("moneda");
+                const disponible = libro.getElementsByTagName("disponible")[0].textContent === "true";
+
+                html += `
+                    <div class="libro">
+                        <h3>📖 ${titulo}</h3>
+                        <p><strong>Autor:</strong> ${nombre} ${apellido}</p>
+                        <p><strong>Año de publicación:</strong> ${año}</p>
+                        <p><strong>Género:</strong> ${genero}</p>
+                        <p><strong>Precio:</strong> ${moneda} $${precio}</p>
+                        <p><strong>ID del libro:</strong> ${id}</p>
+                        <span class="badge ${disponible ? 'disponible' : 'no-disponible'}">
+                            ${disponible ? '✓ Disponible' : '✗ No Disponible'}
+                        </span>
+                    </div>
+                `;
+            }
+
+            document.getElementById("contenido").innerHTML = html;
+        }, 1000);
+    </script>
+</body>
+</html>
